@@ -73,20 +73,20 @@
 
         /* Hero Section */
         section {
-            min-height: 80vh;
+            min-height: 70vh; /* Dikurangi agar tidak terlalu panjang */
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 80px 20px;
+            padding: 60px 20px;
             text-align: center;
             position: relative;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .reveal.active {
@@ -95,7 +95,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 10vw, 5rem);
+            font-size: clamp(2.5rem, 8vw, 5rem);
             font-weight: 400;
             font-style: italic;
             margin-bottom: 10px;
@@ -103,15 +103,15 @@
 
         .date {
             letter-spacing: 5px;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             color: var(--primary);
             margin-bottom: 20px;
         }
 
         .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
+            font-size: 2rem;
+            margin-bottom: 30px;
             font-weight: 400;
             position: relative;
             padding-bottom: 15px;
@@ -123,7 +123,7 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 50px;
+            width: 40px;
             height: 1px;
             background: var(--primary);
         }
@@ -137,26 +137,26 @@
 
         .photo-wrapper {
             display: flex;
-            gap: 40px;
+            gap: 30px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 10px;
         }
 
         .photo-item {
             flex: 1;
-            min-width: 300px;
-            max-width: 400px;
+            min-width: 280px;
+            max-width: 350px;
         }
 
         .photo-frame {
             width: 100%;
-            height: 450px;
+            height: 400px;
             background: var(--accent);
             position: relative;
             overflow: hidden;
             border-radius: 4px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
             margin-bottom: 15px;
         }
 
@@ -167,33 +167,29 @@
             transition: transform 0.8s ease;
         }
 
-        .photo-frame:hover img {
-            transform: scale(1.08);
-        }
-
         .photo-caption {
             font-style: italic;
             color: #777;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             letter-spacing: 1px;
         }
 
         /* Prayer Section (Zahra) */
         .prayer-card {
             background: white;
-            padding: 50px;
+            padding: 40px;
             max-width: 800px;
             border-radius: 8px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.02);
             position: relative;
-            margin: 0 20px;
+            margin: 0 10px;
         }
 
         .prayer-text {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: #444;
-            margin-bottom: 25px;
-            line-height: 2;
+            margin-bottom: 20px;
+            line-height: 1.8;
         }
 
         /* Animasi Emoji */
@@ -217,31 +213,49 @@
         /* Music Toggle UI */
         #music-control {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 20px;
+            right: 20px;
             z-index: 999;
             background: white;
             padding: 10px;
             border-radius: 50%;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             cursor: pointer;
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             display: none;
             justify-content: center;
             align-items: center;
         }
 
+        /* Mobile Specific Optimization */
         @media (max-width: 768px) {
-            .photo-frame { height: 350px; }
-            .prayer-card { padding: 30px; }
-            .hero h1 { font-size: 3.5rem; }
+            section {
+                padding: 40px 15px;
+                min-height: auto; /* Biarkan konten menentukan tinggi di HP */
+            }
+            .hero {
+                min-height: 60vh;
+            }
+            .photo-frame {
+                height: 320px; /* Lebih pendek untuk HP */
+            }
+            .prayer-card {
+                padding: 25px;
+            }
+            .section-title {
+                font-size: 1.75rem;
+            }
+            .handwritten {
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
     <audio id="bgMusic" loop>
+        <!-- Ganti dengan Best Part.mp3 sesuai keinginanmu -->
         <source src="Best Part.mp3" type="audio/mpeg">
     </audio>
 
@@ -251,7 +265,7 @@
     </div>
 
     <div id="music-control" onclick="toggleMusic()">
-        <svg id="music-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="music-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
             <circle cx="18" cy="16" r="3"></circle>
@@ -288,12 +302,12 @@
 
     <!-- 3. Message Section -->
     <section style="background-color: #f3f2ef;">
-        <div class="reveal" style="max-width: 700px; text-align: center; padding: 0 20px;">
-            <p style="font-size: 1.1rem; color: #666; margin-bottom: 20px;">
+        <div class="reveal" style="max-width: 650px; text-align: center; padding: 0 10px;">
+            <p style="font-size: 1rem; color: #666; margin-bottom: 15px;">
                 Waktu berlalu, namun keanggunanmu tetap abadi. Hari ini kita semua merayakan bukan hanya satu tahun lagi dalam hidupmu, 
                 tetapi betapa indahnya dunia karena kehadiranmu di dalamnya.
             </p>
-            <div style="font-size: 1.8rem; color: var(--primary); margin: 40px 0; font-family: 'Playfair Display'; font-style: italic;">
+            <div style="font-size: 1.5rem; color: var(--primary); margin: 30px 0; font-family: 'Playfair Display'; font-style: italic;">
                 "May you always walk in light, and may your heart always find its home."
             </div>
         </div>
@@ -306,12 +320,12 @@
             <div class="prayer-text">
                 "Barakallah fii umrik, Teteh. Di hari yang istimewa ini, Zahra berdoa agar Teteh selalu diberikan kesehatan yang sempurna, kebahagiaan yang melimpah, dan segala urusan yang dimudahkan oleh-Nya. Teruslah menjadi inspirasi dan sosok yang hangat bagi semua orang. Semoga apa yang Teteh semogakan segera menjadi nyata."
             </div>
-            <p class="handwritten" style="font-size: 1.5rem;">With Zahra</p>
+            <p class="handwritten" style="font-size: 1.4rem;">With Love, Zahra</p>
         </div>
     </section>
 
-    <footer style="padding: 80px 20px; text-align: center; color: #bbb; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;">
-        Designed for a Special One &bull; 2026 &bull; Birthday Edition
+    <footer style="padding: 60px 20px; text-align: center; color: #bbb; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;">
+        Designed for a Special One &bull; 2026
     </footer>
 
     <script>
@@ -346,7 +360,7 @@
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) {
+                if (elementTop < windowHeight - 50) {
                     reveals[i].classList.add("active");
                 }
             }
@@ -358,18 +372,17 @@
             emoji.className = 'floating-emoji';
             emoji.style.left = Math.random() * 100 + 'vw';
             emoji.style.animationDuration = (Math.random() * 3 + 5) + 's';
-            emoji.style.fontSize = (Math.random() * 0.8 + 0.8) + 'rem';
+            emoji.style.fontSize = (Math.random() * 0.7 + 0.7) + 'rem';
             emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
             document.body.appendChild(emoji);
             setTimeout(() => { emoji.remove(); }, 7000);
         }
 
         function startEmojiRain() {
-            setInterval(createEmoji, 700);
+            setInterval(createEmoji, 800);
         }
 
         window.addEventListener("scroll", reveal);
-        // Panggil reveal saat load untuk konten yang sudah di atas
         window.onload = reveal;
     </script>
 </body>
